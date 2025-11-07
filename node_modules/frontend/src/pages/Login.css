@@ -1,0 +1,31 @@
+@reference "../index.css";
+
+.auth-wrap {
+  @apply mx-auto w-full max-w-md rounded-2xl bg-white p-6 shadow-sm;
+}
+.auth-title {
+  @apply mb-6 text-2xl font-bold;
+}
+.auth-form {
+  @apply grid gap-4;
+}
+.auth-label {
+  @apply text-sm font-medium text-gray-700;
+  display: grid;
+  gap: 0.375rem;
+}
+.auth-input {
+  @apply w-full rounded-lg border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-amber-500;
+}
+.auth-row {
+  @apply mt-1 flex items-center justify-between;
+}
+.auth-btn {
+  @apply mt-2 inline-flex w-full items-center justify-center rounded-lg bg-gradient-to-r from-yellow-400 to-amber-500 px-4 py-2 font-semibold text-white hover:shadow-lg;
+}
+.auth-meta {
+  @apply mt-4 text-center text-sm text-gray-600;
+}
+.auth-link {
+  @apply font-semibold text-amber-600 hover:text-amber-700 underline;
+}

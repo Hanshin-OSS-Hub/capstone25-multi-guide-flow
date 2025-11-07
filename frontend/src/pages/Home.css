@@ -1,0 +1,8 @@
+@reference "../index.css";
+
+.home-section {
+  @apply py-20;
+}
+.home-section.white {
+  @apply bg-white rounded-2xl px-6 md:px-10 shadow-sm;
+}

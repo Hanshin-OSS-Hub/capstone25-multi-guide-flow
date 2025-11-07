@@ -1,0 +1,30 @@
+{
+  "name": "tribee",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend/functions"
+  ],
+  "scripts": {
+    "dev": "npm-run-all -p dev:*",
+    "dev:front": "npm --workspace frontend run dev",
+    "dev:back": "npm --workspace backend/functions run emulate",
+    "build": "npm-run-all -s build:*",
+    "build:front": "npm --workspace frontend run build",
+    "build:back": "npm --workspace backend/functions run build",
+    "deploy": "firebase deploy"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "autoprefixer": "^10.4.21",
+    "npm-run-all": "^4.1.5",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.16"
+  },
+  "dependencies": {
+    "axios": "^1.13.2",
+    "lucide-react": "^0.552.0",
+    "react-router-dom": "^7.9.5",
+    "zustand": "^5.0.8"
+  }
+}

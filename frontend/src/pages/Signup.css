@@ -1,0 +1,6 @@
+@import "./Login.css";
+@reference "../index.css";
+
+.auth-agree {
+  @apply mt-1 flex items-start gap-2 text-sm text-gray-600;
+}
