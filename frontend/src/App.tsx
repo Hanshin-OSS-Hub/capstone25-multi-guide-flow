@@ -1,14 +1,25 @@
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet } from "react-router-dom";
+import { useAuth } from "./auth/AuthContext";
 
 export default function App() {
   const [scrolled, setScrolled] = useState(false);
+  const { user } = useAuth(); // ✅ logout 제거
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 50);
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const initial = (
+    user?.displayName?.[0] ??
+    user?.email?.[0] ??
+    "U"
+  ).toUpperCase();
+
+  const displayName =
+    user?.displayName ?? (user?.email ? user.email.split("@")[0] : "사용자");
 
   return (
     <div className="min-h-dvh bg-linear-to-br from-yellow-50 via-white to-amber-50 text-gray-800">
@@ -34,17 +45,38 @@ export default function App() {
             </span>
           </Link>
 
-          {/* 네비게이션: 로그인 / 회원가입 */}
+          {/* 네비게이션: 로그인 / 회원가입 or 프로필 */}
           <div className="flex items-center gap-4 text-sm">
-            <NavLink to="/login" className="text-gray-600 hover:text-amber-600">
-              로그인
-            </NavLink>
-            <NavLink
-              to="/signup"
-              className="rounded-lg bg-linear-to-r from-yellow-400 to-amber-500 px-4 py-2 font-semibold text-white hover:shadow-lg"
-            >
-              회원가입
-            </NavLink>
+            {user ? (
+              // ✅ 로그인 상태: 프로필만 표시
+              <div className="flex items-center gap-3 pl-4 border-l border-amber-100">
+                <div className="w-9 h-9 bg-linear-to-br from-yellow-400 to-amber-500 rounded-full flex items-center justify-center text-white text-sm font-bold">
+                  {initial}
+                </div>
+                <div className="leading-tight">
+                  <div className="text-sm font-semibold text-gray-800">
+                    {displayName}
+                  </div>
+                  <div className="text-[10px] text-gray-500">{user.email}</div>
+                </div>
+              </div>
+            ) : (
+              // ❌ 비로그인 상태
+              <>
+                <NavLink
+                  to="/login"
+                  className="text-gray-600 hover:text-amber-600"
+                >
+                  로그인
+                </NavLink>
+                <NavLink
+                  to="/signup"
+                  className="rounded-lg bg-linear-to-r from-yellow-400 to-amber-500 px-4 py-2 font-semibold text-white hover:shadow-lg"
+                >
+                  회원가입
+                </NavLink>
+              </>
+            )}
           </div>
         </nav>
       </header>
