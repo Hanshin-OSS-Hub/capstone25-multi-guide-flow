@@ -1,5 +1,8 @@
 import "./Signup.css";
-import { useState } from "react";
+import React, { useState } from "react";
+import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import { auth } from "../lib/firebase";
+import { useNavigate } from "react-router-dom";
 
 export default function Signup() {
   const [name, setName] = useState("");
@@ -7,10 +10,67 @@ export default function Signup() {
   const [pw, setPw] = useState("");
   const [pw2, setPw2] = useState("");
 
-  const onSubmit = (e: React.FormEvent) => {
+  const [error, setError] = useState<string>("");
+  const [loading, setLoading] = useState(false);
+
+  const navigate = useNavigate(); // ⭐ 추가됨
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    // TODO: API 연동 + 유효성 검사
-    console.log({ name, email, pw, pw2 });
+    setError("");
+
+    // 1) 기본 유효성 검사
+    if (pw !== pw2) {
+      setError("비밀번호가 서로 일치하지 않습니다.");
+      return;
+    }
+
+    if (pw.length < 6) {
+      setError("비밀번호는 6자 이상이어야 합니다.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      // 2) Firebase Auth 회원가입
+      const userCredential = await createUserWithEmailAndPassword(
+        auth,
+        email,
+        pw
+      );
+
+      // 3) displayName 저장
+      if (name.trim()) {
+        await updateProfile(userCredential.user, {
+          displayName: name.trim(),
+        });
+      }
+
+      alert("회원가입이 완료되었습니다. 로그인해주세요.");
+
+      // ⭐ 성공 후 로그인 페이지로 이동
+      navigate("/login");
+    } catch (err: any) {
+      console.error(err);
+
+      // Firebase 에러 코드에 따른 메시지 처리
+      switch (err.code) {
+        case "auth/email-already-in-use":
+          setError("이미 가입된 이메일입니다.");
+          break;
+        case "auth/invalid-email":
+          setError("이메일 형식이 올바르지 않습니다.");
+          break;
+        case "auth/weak-password":
+          setError("비밀번호는 6자 이상이어야 합니다.");
+          break;
+        default:
+          setError("회원가입에 실패했습니다. 잠시 후 다시 시도해주세요.");
+      }
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -78,9 +138,11 @@ export default function Signup() {
           </span>
         </label>
 
-        <button type="submit" className="auth-btn">
-          가입하기
+        <button type="submit" className="auth-btn" disabled={loading}>
+          {loading ? "가입 중..." : "가입하기"}
         </button>
+
+        {error && <p className="auth-error">{error}</p>}
       </form>
 
       <p className="auth-meta">

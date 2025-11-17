@@ -8,6 +8,7 @@ import "./index.css";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Signup from "./pages/Signup";
+import { AuthProvider } from "./auth/AuthContext"; // ✅ 추가
 
 const router = createBrowserRouter([
   {
@@ -32,6 +33,10 @@ const router = createBrowserRouter([
 
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      {" "}
+      {/* ✅ 전체 앱을 AuthProvider로 감싸기 */}
+      <RouterProvider router={router} />
+    </AuthProvider>
   </React.StrictMode>
 );
